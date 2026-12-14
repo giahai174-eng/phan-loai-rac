@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn phân loại rác</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f1f7f1;color:#173b27;font-family:Arial,sans-serif}
+main{max-width:980px;margin:20px auto;padding:14px}
+img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 4px 18px #0002}
+.panel{margin:14px 0;padding:18px;background:white;border-radius:16px;text-align:center;box-shadow:0 3px 12px #0001}
+button{border:0;border-radius:999px;padding:14px 24px;background:#188447;color:white;font-size:18px;font-weight:bold;cursor:pointer}
+p{line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+<img src="phan-loai-rac.png" alt="Hướng dẫn phân loại rác hữu cơ, rác tái chế và rác còn lại">
+<section class="panel">
+<h2>🔊 Nghe hướng dẫn bằng giọng AI</h2>
+<p>Nếu âm thanh chưa tự phát, hãy nhấn nút bên dưới. Một số trình duyệt chặn tự phát âm thanh khi người dùng chưa tương tác với trang.</p>
+<button id="play">▶ Nghe hướng dẫn</button>
+<audio id="voice" src="huong-dan-vbee.mp3" preload="auto" playsinline></audio>
+</section>
+</main>
+<script>
+const audio=document.getElementById('voice');
+const button=document.getElementById('play');
+button.addEventListener('click', async()=>{
+  try { if(audio.paused){await audio.play();button.textContent='⏸ Tạm dừng';}
+        else {audio.pause();button.textContent='▶ Nghe hướng dẫn';} }
+  catch(e){button.textContent='Không phát được — hãy thử lại';}
+});
+audio.addEventListener('ended',()=>button.textContent='▶ Nghe lại hướng dẫn');
+window.addEventListener('load',()=>{audio.play().then(()=>button.textContent='⏸ Tạm dừng').catch(()=>{});});
+</script>
+</body>
+</html>
